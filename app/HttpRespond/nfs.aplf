@@ -1,0 +1,1 @@
+nfs←{⊃(//)⎕VFI(-¯)r ⍵} ⍝ numbers from string

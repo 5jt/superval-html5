@@ -1,0 +1,11 @@
+ at←{ ⍝ dictionary ⍺ at index/es ⍵
+    ⍝ keys: string, strings or ints ⋄ ⍵: string or strings
+    ⍝ out-of-range: 0 for numeric vals; else ''
+     keys vals←⍺
+     i←keys{isString ⍺:⍺⍳⍵ ⋄ ⍺⍳⊆⍵}⍵
+     (in out)←⍸¨↓2|1 0∘.+,i>≢keys
+     0=≢out:i{×⍴⍴⍺:⍵[⍺] ⋄ ⍺⊃⍵}vals
+     dflt←('' 0)⊃⍨1+83=⎕DR⊃vals
+     0=⍴⍴i:dflt
+     ((vals[i[in]])@in)⊢(≢⍵)⍴⊂dflt
+ }

@@ -1,0 +1,8 @@
+Sorry500←{
+     ∊(
+         '<h1>500 Internal Server Error</h1>'
+         '<figure><img src="/images/500.png" alt="Still working"></figure>'
+         '<pre>',⍵.Endpoint,'</pre>'
+         '<p>Still working on this -- try later.</p>'
+     )
+ }

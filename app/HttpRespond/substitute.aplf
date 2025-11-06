@@ -1,0 +1,12 @@
+ substitute←{                                        ⍝ String replacement: ⍵ is ≡1 vector
+     0∊≢¨⍺ ⍵:⍵                                       ⍝   ⍺ is vector of pairs of substrings
+     0=⍴1⊃old new←,¨1⊃,⍺:(1↓⍺)∇ ⍵                    ⍝   For each pair in ⍺, replace every
+     msk←{
+         0=∨/m←old⍷⍵:m                               ⍝     look for old in ⍵
+         >/⊃∘⍴¨old new:m                             ⍝     replace old if longer than new
+         m∧~new⍷⍵                                    ⍝     else avoid
+     }⍵
+     ~∨/msk:(1↓⍺)∇ ⍵
+     rplcd←⊃,/new∘,∘((⍴old)∘↓)¨msk⊂⍵                 ⍝   with second substring
+     (1↓⍺)∇((∧\~msk)/⍵),rplcd
+ }

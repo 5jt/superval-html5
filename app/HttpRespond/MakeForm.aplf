@@ -1,0 +1,40 @@
+ str←MakeForm spec;atts;bdy;ctl;controls;dic;hdr;llbl;max;min;rlbl
+ (bdy hdr)←⎕CSV(spec.source ⋄ '' ⋄ spec.types ⋄ 1)
+
+ controls←''
+ :For vals :In 1 0↓bdy ⍝ first row determines form type
+     dic←objFromKv (hdr ⋄ vals)
+     (llbl rlbl)←Labels4 dic
+     atts←∊f(
+         'name="{{⎕C dic.Object}}"'
+         ' id="{{⎕C dic.Object}}"'
+         ' placeholder="{{dic.Default}}"'/⍨×≢dic.Default
+         ' style="position:absolute; top:{{100×dic.Row}}%; left:{{100×dic.Col}}%; width:{{dic.Size}}rem;"'
+         ' required'/⍨dic.Mandatory='Y'
+     )
+     :Select dic.Type
+     :Case 'File'
+         ctl←f'<input type="file" {{atts}}">'
+     :Case 'Edit'
+         :If dic.(Field Valid)≡'Upper' 'DateFmt'
+             ctl←f∊(
+                 '<select {{atts}}>'
+                 '  <option value="{{dic.Default}}" selected>{{dic.Default}}</option>'/⍨×≢dic.Default
+                 ∊{' <option value="',⍵,'">',⍵,'</option>'}¨'DD/MM/YYYY' 'MM/DD/YYYY' 'YYYY-MM-DD'~⊂dic.Default
+                 '</select>'
+             )
+         :ElseIf dic.Field≡'Num'
+             :If ×≢dic.Range
+                 (min max)←(//)⎕VFI'-¯'r dic.Range
+                 ctl←f'<input type="range" min="{{min}}" max="{{max}}" value="{{dic.Default}}">'
+             :Else
+                 ctl←f'<input type="number" {{atts}>'
+             :EndIf
+         :EndIf
+     :Case 'Edit' 'Num'
+     :EndSelect
+     controls,←llbl,ctl,rlbl
+ :EndFor
+
+ dic←(hdr ⋄ bdy[1;])
+ str←f'<form class="{{⎕C dic.Type}}" id="edit-form" method="post"action="/FIXME">{{controls}}</form>'

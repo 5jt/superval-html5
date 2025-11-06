@@ -1,0 +1,7 @@
+ PctEncode←{
+   ⍝ Percent-encode string ⍵
+   ⍝ https://en.wikipedia.org/wiki/Percent-encoding
+     w←' ',⍵
+     b←w∊⊃PctEncoding
+     3↓∊(PctEncoding at b/w),¨1↓¨b⊂w
+ }

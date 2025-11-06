@@ -1,0 +1,10 @@
+ join←{
+    ⍝ join 'quick' 'brown' 'fox' → 'quick brown fox'
+    ⍝ '/' join 'path 'to' 'file' → 'path/to/file'
+    ⍝ '-' join 'abc'             → 'a-b-c'
+     0=≢⍵:''
+     s←⍵/⍨×≢¨⍵
+     0=≢s:''
+     ⍺←' '
+     ⊃,∘(⍺∘,)/s
+ }

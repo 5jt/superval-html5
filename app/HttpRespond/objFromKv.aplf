@@ -1,0 +1,4 @@
+ obj←objFromKv(keys vals)
+ obj←()
+ keys obj.{⍎⍺,'←⍵'}¨vals
+ obj.⎕DF ⍕↑keys{⍺ ⍵}¨vals

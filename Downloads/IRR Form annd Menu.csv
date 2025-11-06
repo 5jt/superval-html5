@@ -1,0 +1,7 @@
+Module,Version,Visible,Enabled,Page,Frame,Type,Object,LLabel,RLabel,Row,Col,Size,Field,Mandatory,Entries,Valid,Range,Default,Inherit,HelpModule,HelpWord,ToolTip,code
+IRR,,,,,,Dialog,IRR,ClientFile,,,,.30 .48,,Y,Multi,,,RunAsHelp,Menu,,,Internal Rate of Return Calculator,1129
+IRR,,,,,,File,fILENAME,Cash Flow File,,0.10,0.45,30,,Y,,Input Single,,,,,,"Specify the File with Cash Flow Details
+(Double Click for Open File Dialog)",1130
+IRR,,,,,,Edit,df,Format of Dates in File,,0.35,0.45,10,Upper,Y,,DateFmt,,DD/MM/YYYY,,,,Specify the Date Format of Dates in the File,1131
+IRR,,,,,,Edit,Guess,Estimated Return,% p.a.,0.60,0.45,5,Num,Y,,Scalar,-20 40,10,,,,Specify the estimate of the Internal Rate of Return,1132
+IRR,,,,,,Label,ParmDesc,,20,0.86,0.02,,,,,,,,,,,@,1133

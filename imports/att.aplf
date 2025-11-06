@@ -1,0 +1,6 @@
+ att←{ ⍝ table ⍺ at column/s ⍵
+     (body cols)←⍺
+     r←body[;cols⍳⊆⍵]
+     isString ⍵:,r ⍝ column as vector
+     ↓⍉r ⍝ list of column vectors
+ }

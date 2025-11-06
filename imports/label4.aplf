@@ -1,0 +1,41 @@
+ str←X label4(name lbl adj top bottom left);width;lstyle;talign;element;atts;offsets;toppx;leftpx;ctype;arg;bottompx;_
+ (ctype arg)←X
+ :If ctype≡'hidden'
+ :OrIf adj='N' ⍝ ignore label
+ :OrIf 0=≢lbl
+     str←''
+
+ :Else
+     :Select ctype
+     :CaseList 'radio-h' 'radio-v'
+         element←'p' ⍝ paragraph caption for a radio group
+         atts←'class="label"'
+     :Else
+         element←'label'
+         atts←f'id="label4{{name}}" for="edit-{{name}}"'
+     :EndSelect
+
+     width←8×≢lbl ⍝ px (estimate)
+
+     :If ctype arg≡'input' 'checkbox'
+        ⍝ Checkbox labels all to right of the checkbox
+         (leftpx toppx bottompx)←left top bottom{⍺+⍵××⍺}27 3 ¯3
+         talign←'left'
+     :Else
+         talign←('AL' ⋄ 'left' 'right')at adj ⍝ text alignment
+        ⍝ WATCH OUT Editor autoformat breaks visual fidelity of following table
+         offsets←[ ⍝ horiz vert
+             ('' ⋄ 'autocomplete' ⋄ 'input' ⋄ 'radio-h' ⋄ 'radio-v' ⋄ 'select' ⋄ 'textarea')
+             ('A' ⋄ 3 18 ⋄ ¯3 18 ⋄ ¯3 18 ⋄ 0 1 ⋄ 0 18 ⋄ ¯10 18)
+             ('L' ⋄ 10 ¯6 ⋄ 5 ¯5 ⋄ 5 0 ⋄ 5 0 ⋄ 7 ¯5 ⋄ 5 ¯5)
+         ]
+         _←offsets{(↓⍺)⊃⍨(⍺[;1] ⋄ ⍺[1;])⍳∘⊂¨⍵}adj ctype
+         _←0 0 5-⍨1 2/_ ⍝ extra 5px for bottom offset
+         (leftpx toppx bottompx)←left top bottom{⍺-⍵××⍺}_
+         leftpx←(left≠0)×leftpx-width×adj='L'
+     :EndIf
+
+     lstyle←'¯-'r ¯1⌽∊'left' 'top' 'bottom'{⍵≠0:⍺,': ',(⍕⍵),'px; ' ⋄ ''}¨leftpx toppx bottompx
+     lstyle,←f' text-align: {{talign}}; width: {{width}}px;'
+     str←f'<{{element}} {{atts}} style="{{lstyle}}">{{lbl}}</{{element}}>'
+ :EndIf

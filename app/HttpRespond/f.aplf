@@ -1,0 +1,25 @@
+ Z←{context}f Y;cls;opn;xpn;y;res
+ ⍝ tradfn to avoid strict scope
+ ⍝ Y is string or strings
+ ⍝ " in executable expressions replaced with ', eg 'length 3' ≡ f'length {{≢"abc"}}'
+ :If 0=⎕NC'context'
+     context←⊃⎕RSI
+ :EndIf
+
+ :If isString Y
+     (y Z)←Y''
+     :While ×⊃(opn cls)←⊃¨⍸¨('{{' '}}')⍷¨⊂y
+     :AndIf opn<cls
+         Z,←y↑⍨opn-1
+         xpn←y[1+opn+⍳cls-opn+2]
+         ((xpn='"')/xpn)←''''
+         res←context⍎xpn
+         Z,←{isString ⍵:trim ⍵ ⋄ areStrings ⍵:lineate ⍵ ⋄ ⍕⍵}res
+         y↓⍨←cls+1
+     :EndWhile
+     Z,←y
+ :ElseIf areStrings Y
+     Z←lineate context∘f¨Y
+ :Else
+     ⎕SIGNAL 11
+ :EndIf

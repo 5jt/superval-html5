@@ -1,0 +1,8 @@
+ Sorry404←{
+     ∊(
+         '<h1>404 Request Failed</h1>'
+         '<figure><img src="/images/404.jpg" alt="Road closed"></figure>'
+         '<pre>',⍵.Endpoint,'</pre>'
+         '<p>Nothing to see here. Sorry. Move along.</p>'
+     )
+ }

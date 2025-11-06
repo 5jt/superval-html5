@@ -1,0 +1,21 @@
+ at←{
+     isTable ⍺:⍺{
+        ⍝ table at 'c1'
+        ⍝ table at 'c1 c2'
+        ⍝ table at 'c1' 'c2'
+         bdy hdr←⍺
+         cols←p⍣(isString ⍵)⊢⍵
+         i←⊃⍣(1=≢cols)⊢hdr⍳cols
+         ⎕SIGNAL 3/⍨i∨.<2⊃⍴bdy
+         bdy[;i]
+     }⍵
+     isDict ⍺:⍺{
+         k v←⍺
+         i←k{isString ⍺:⍺⍳⍵ ⋄ ⍺⍳⊆⍵}⍵
+         (in out)←⍸¨↓2|10∘.+,i>≢k
+         0=≢out:i{×≢⍴⍺:⍵[⍺] ⋄ ⍺⊃⍵}v
+         dflt←('' 0)⊃⍨1+83=⎕DR⊃vals  ⍝ default item for out of range
+         0=≢⍴i:dflt
+         ((v[i[in]])@in)⊢(≢⍵)⍴⊂dflt
+     }⍵
+ }
